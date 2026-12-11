@@ -42,6 +42,10 @@ void draw_output_status(lv_obj_t *canvas, const struct status_state *state) {
     init_label_dsc(&label_dsc, LVGL_FOREGROUND, &pixel_operator_mono, LV_TEXT_ALIGN_LEFT);
     lv_canvas_draw_text(canvas, 0, 1, 25, &label_dsc, "SIG");
 
+    draw_output_symbol(canvas, state);
+}
+
+void draw_output_symbol(lv_obj_t *canvas, const struct status_state *state) {
     lv_draw_rect_dsc_t rect_white_dsc;
     init_rect_dsc(&rect_white_dsc, LVGL_FOREGROUND);
     lv_canvas_draw_rect(canvas, 43, 0, 24, 15, &rect_white_dsc);

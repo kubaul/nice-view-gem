@@ -17,4 +17,7 @@ struct peripheral_status_state {
 };
 #endif
 
+// "SIG" label followed by the output symbol
 void draw_output_status(lv_obj_t *canvas, const struct status_state *state);
+// Inverted badge in the top right corner with the BLE/USB connection symbol
+void draw_output_symbol(lv_obj_t *canvas, const struct status_state *state);

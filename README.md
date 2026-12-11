@@ -9,9 +9,9 @@ Add this shield to your keymap repo (see usage below) and run the GitHub action 
 ### Features
 
 > **This fork** replaces the WPM chart on the central half with a static, minimal layout:
-> a single top row with the transport (BLE/USB), the BLE profile number and a host link
-> indicator (joined rings = connected, apart = searching, dot between = pairing), the bold
-> layer name with one mark per layer, and the battery levels of both halves at the bottom.
+> a single top row with the BLE profile number and the original connection badge
+> (BLE connected / searching / pairing, USB), the bold layer name with one mark per layer,
+> and the battery levels of both halves at the bottom.
 > Nothing is redrawn while typing and the WPM counter is no longer compiled in.
 > The peripheral shows a static image.
 

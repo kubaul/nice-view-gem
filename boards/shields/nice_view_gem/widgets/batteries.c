@@ -1,7 +1,6 @@
 #include <zephyr/kernel.h>
 #include <stdio.h>
 #include "batteries.h"
-#include "icons.h"
 
 // Bottom section: left and right half batteries side by side, level underneath
 
@@ -23,6 +22,15 @@
 
 #define BOLT_X 10 // relative to the battery outline
 #define BOLT_Y 3
+
+// Charging bolt, 'X' is a lit pixel
+static const char *const bolt_rows[] = {
+    "..X",
+    ".X.",
+    "XXX",
+    ".X.",
+    "X..",
+};
 
 #define LEVEL_Y 146
 
@@ -65,8 +73,8 @@ static void draw_bolt(lv_obj_t *canvas, int x, int y, int cells) {
     lv_color_t lit = LVGL_FOREGROUND;
     lv_color_t unlit = LVGL_BACKGROUND;
 
-    for (int row = 0; row < icon_bolt.height; row++) {
-        const char *pixels = icon_bolt.rows[row];
+    for (int row = 0; row < (int)ARRAY_SIZE(bolt_rows); row++) {
+        const char *pixels = bolt_rows[row];
         for (int col = 0; pixels[col] != '\0'; col++) {
             if (pixels[col] != 'X') {
                 continue;
