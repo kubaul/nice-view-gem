@@ -5,6 +5,7 @@
 
 struct layer_status_state {
     uint8_t index;
+    uint8_t count;
     const char *label;
 };
 

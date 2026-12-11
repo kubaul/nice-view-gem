@@ -8,8 +8,15 @@ Add this shield to your keymap repo (see usage below) and run the GitHub action 
 
 ### Features
 
-- Uses a **fixed range for the chart and gauge deflection**. 📈
-- Includes a **beautiful animation** for the peripheral of split keyboards. 💎
+> **This fork** replaces the WPM chart on the central half with a static, minimal layout:
+> a single top row with the transport (BLE/USB), the BLE profile number and a host link
+> indicator (joined rings = connected, apart = searching, dot between = pairing), the bold
+> layer name with one mark per layer, and the battery levels of both halves at the bottom.
+> Nothing is redrawn while typing and the WPM counter is no longer compiled in.
+> The peripheral shows a static image.
+
+- Shows the **battery level of both halves** on the central screen. 🔋
+- Uses a **static layout** that only redraws when the connection, layer or battery changes. 🪶
 - Comes with **pixel-perfect symbols** for BLE and USB connections. 📡
 
 ## Usage
@@ -59,8 +66,6 @@ Modify the behavior of this shield by adjusting these options in your personal c
 
 | Option                                     | Type | Description                                                                                                                                                                                                                                                       | Default |
 | ------------------------------------------ | ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| `CONFIG_NICE_VIEW_GEM_WPM_FIXED_RANGE`     | bool | This shield uses a fixed range for the chart and gauge deflection. If you set this option to `n`, it will switch to a dynamic range, like the default nice!view shield, which dynamically adjusts based on the last 10 WPM values provided by ZMK.                | y       |
-| `CONFIG_NICE_VIEW_GEM_WPM_FIXED_RANGE_MAX` | int  | You can adjust the maximum value of the fixed range to align with your current goal.                                                                                                                                                                              | 100     |
 | `CONFIG_NICE_VIEW_GEM_ANIMATION`           | bool | If you find the animation distracting (or want to save on battery usage), you can turn it off by setting this option to `n`. It will instead pick a random frame of the animation every time you restart your keyboard.                                           | y       |
 | `CONFIG_NICE_VIEW_GEM_ANIMATION_MS`        | int  | Alternatively, you can slow down the animation. A high value, such as 96000, slows the animation considerably, showing the next frame every couple of seconds. The animation consists of 16 frames, and the default value of 960 milliseconds plays it at 60 fps. | 960     |
 

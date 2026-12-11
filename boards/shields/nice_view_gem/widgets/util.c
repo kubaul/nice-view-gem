@@ -30,6 +30,13 @@ void fill_background(lv_obj_t *canvas) {
     lv_canvas_draw_rect(canvas, 0, 0, BUFFER_SIZE, BUFFER_SIZE, &rect_black_dsc);
 }
 
+void fill_rect(lv_obj_t *canvas, int x, int y, int width, int height, lv_color_t color) {
+    lv_draw_rect_dsc_t rect_dsc;
+    init_rect_dsc(&rect_dsc, color);
+
+    lv_canvas_draw_rect(canvas, x, y, width, height, &rect_dsc);
+}
+
 void init_label_dsc(lv_draw_label_dsc_t *label_dsc, lv_color_t color, const lv_font_t *font,
                     lv_text_align_t align) {
     lv_draw_label_dsc_init(label_dsc);
